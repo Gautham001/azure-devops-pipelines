@@ -1,0 +1,40 @@
+trigger: none
+
+pool:
+  vmImage: windows-latest
+
+variables:
+  SolutionName: LearningManagement
+
+stages:
+- stage: DeployPROD
+  displayName: Deploy to PROD
+  jobs:
+  - deployment: DeployToPROD
+    environment: PROD
+    strategy:
+      runOnce:
+        deploy:
+          steps:
+          - checkout: self
+
+          - task: PowerPlatformToolInstaller@2
+            displayName: Install Power Platform Tools
+            inputs:
+              DefaultVersion: true
+
+          - task: PowerPlatformPackSolution@2
+            displayName: Pack Managed Solution
+            inputs:
+              SolutionSourceFolder: $(Build.SourcesDirectory)/solutions/$(SolutionName)
+              SolutionOutputFile: $(Build.ArtifactStagingDirectory)/$(SolutionName)_managed.zip
+              SolutionType: Managed
+
+          - task: PowerPlatformImportSolution@2
+            displayName: Deploy to PROD
+            inputs:
+              authenticationType: PowerPlatformSPN
+              PowerPlatformSPN: PP-PROD
+              SolutionInputFile: $(Build.ArtifactStagingDirectory)/$(SolutionName)_managed.zip
+              AsyncOperation: true
+              MaxAsyncWaitTime: 60
