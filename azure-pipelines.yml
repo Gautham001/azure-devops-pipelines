@@ -20,7 +20,7 @@ steps:
   displayName: Export Solution from DEV
   inputs:
     authenticationType: PowerPlatformSPN
-    PowerPlatformSPN: PP-LMS-DEV
+    PowerPlatformSPN: PP-DEV
     SolutionName: $(SolutionName)
     SolutionOutputFile: $(Build.ArtifactStagingDirectory)/$(SolutionName).zip
     Managed: false
