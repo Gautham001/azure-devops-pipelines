@@ -24,6 +24,8 @@ steps:
     SolutionName: $(SolutionName)
     SolutionOutputFile: $(Build.ArtifactStagingDirectory)/$(SolutionName).zip
     Managed: false
+    AsyncOperation: true
+    MaxAsyncWaitTime: 120
 
 - task: PowerPlatformUnpackSolution@2
   displayName: Unpack Solution
