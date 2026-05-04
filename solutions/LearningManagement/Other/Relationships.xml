@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<EntityRelationships xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <EntityRelationship Name="business_unit_gaa_certification" />
+  <EntityRelationship Name="business_unit_gaa_drugdevice" />
+  <EntityRelationship Name="business_unit_gaa_staff" />
+  <EntityRelationship Name="business_unit_gaa_staffcertification" />
+  <EntityRelationship Name="gaa_staffcertification_Certification_ID_gaa_certification" />
+  <EntityRelationship Name="gaa_staffcertification_Staff_Id_gaa_staff" />
+  <EntityRelationship Name="lk_gaa_certification_createdby" />
+  <EntityRelationship Name="lk_gaa_certification_modifiedby" />
+  <EntityRelationship Name="lk_gaa_drugdevice_createdby" />
+  <EntityRelationship Name="lk_gaa_drugdevice_modifiedby" />
+  <EntityRelationship Name="lk_gaa_staff_createdby" />
+  <EntityRelationship Name="lk_gaa_staff_modifiedby" />
+  <EntityRelationship Name="lk_gaa_staffcertification_createdby" />
+  <EntityRelationship Name="lk_gaa_staffcertification_modifiedby" />
+  <EntityRelationship Name="owner_gaa_certification" />
+  <EntityRelationship Name="owner_gaa_drugdevice" />
+  <EntityRelationship Name="owner_gaa_staff" />
+  <EntityRelationship Name="owner_gaa_staffcertification" />
+  <EntityRelationship Name="team_gaa_certification" />
+  <EntityRelationship Name="team_gaa_drugdevice" />
+  <EntityRelationship Name="team_gaa_staff" />
+  <EntityRelationship Name="team_gaa_staffcertification" />
+  <EntityRelationship Name="user_gaa_certification" />
+  <EntityRelationship Name="user_gaa_drugdevice" />
+  <EntityRelationship Name="user_gaa_staff" />
+  <EntityRelationship Name="user_gaa_staffcertification" />
+</EntityRelationships>
