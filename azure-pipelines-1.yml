@@ -24,17 +24,17 @@ stages:
               DefaultVersion: true
 
           - task: PowerPlatformPackSolution@2
-            displayName: Pack Managed Solution
+            displayName: Pack Solution
             inputs:
               SolutionSourceFolder: $(Build.SourcesDirectory)/solutions/$(SolutionName)
-              SolutionOutputFile: $(Build.ArtifactStagingDirectory)/$(SolutionName)_managed.zip
-              SolutionType: Managed
+              SolutionOutputFile: $(Build.ArtifactStagingDirectory)/$(SolutionName).zip
+              SolutionType: Unmanaged
 
           - task: PowerPlatformImportSolution@2
             displayName: Deploy to PROD
             inputs:
               authenticationType: PowerPlatformSPN
               PowerPlatformSPN: PP-PROD
-              SolutionInputFile: $(Build.ArtifactStagingDirectory)/$(SolutionName)_managed.zip
+              SolutionInputFile: $(Build.ArtifactStagingDirectory)/$(SolutionName).zip
               AsyncOperation: true
               MaxAsyncWaitTime: 120
